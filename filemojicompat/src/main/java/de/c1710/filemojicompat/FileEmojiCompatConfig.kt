@@ -51,6 +51,10 @@ private constructor (
         dontWarnOnEmptyFileName
     )
 ) {
+    init {
+        setUseAfterUpdatableSystemFonts(true)
+    }
+
     private var replacementStrategy = ReplaceStrategy.NORMAL
 
     /**
