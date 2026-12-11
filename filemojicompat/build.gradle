@@ -34,6 +34,6 @@ android {
 }
 
 dependencies {
-    implementation 'androidx.emoji2:emoji2:1.6.0'
+    implementation 'androidx.emoji2:emoji2:1.7.0'
 }
 
