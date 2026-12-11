@@ -40,11 +40,11 @@ class DefaultEmojiPackList {
 
             val noto = DownloadableEmojiPack (
                 "noto",
-                "Noto Emoji",
-                "https://github.com/googlefonts/noto-emoji/raw/refs/heads/main/fonts/Noto-COLRv1-emojicompat.ttf".toUri(),
+                "Noto Emoji 2D",
+                "https://github.com/googlefonts/noto-emoji/raw/refs/heads/main/2D/fonts/Noto-COLRv1-emojicompat.ttf".toUri(),
                 context.resources.getString(R.string.noto_description),
                 ResourcesCompat.getDrawable(context.resources, R.drawable.ic_noto, null),
-                Version(intArrayOf(17, 0)),
+                Version(intArrayOf(18, 0)),
                 "https://github.com/googlefonts/noto-emoji".toUri(),
                 "https://github.com/googlefonts/noto-emoji/blob/main/LICENSE".toUri(),
                 context.resources.getString(R.string.noto_description_long),
