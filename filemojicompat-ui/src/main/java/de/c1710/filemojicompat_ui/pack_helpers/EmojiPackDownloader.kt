@@ -65,7 +65,7 @@ internal class EmojiPackDownloader(
                     // https://stackoverflow.com/a/29012988/5070653
                     val sink = location.sink(false).buffer()
                     try {
-                        it.body?.source()?.let {
+                        it.body.source().let {
                             val hashingSource = HashingSource.sha256(it)
                             if (isBase64) {
                                 sink.writeAll(Base64Source(hashingSource).buffer())

@@ -8,8 +8,8 @@ android {
 
     defaultConfig {
         applicationId "de.c1710.filemojicompat_testapp"
-        minSdk 23
-        versionCode 3
+        minSdk 24
+        versionCode 4
         versionName "$VERSION_NAME"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
@@ -26,10 +26,10 @@ android {
 dependencies {
 
     implementation("androidx.core:core-ktx:1.19.1")
-    implementation("androidx.appcompat:appcompat:1.7.1")
+    implementation("androidx.appcompat:appcompat:1.8.0")
     implementation("androidx.emoji2:emoji2:1.7.0")
     implementation("com.google.android.material:material:1.14.0")
-    implementation("androidx.constraintlayout:constraintlayout:2.2.1")
+    implementation("androidx.constraintlayout:constraintlayout:2.2.2")
     implementation(project(path: ":filemojicompat-autoinit"))
 
     testImplementation 'junit:junit:4.13.2'
