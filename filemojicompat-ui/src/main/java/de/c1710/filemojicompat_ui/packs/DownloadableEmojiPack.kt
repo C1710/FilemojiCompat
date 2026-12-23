@@ -4,6 +4,8 @@ import android.content.Context
 import android.graphics.drawable.Drawable
 import android.net.Uri
 import android.util.Log
+import androidx.annotation.DrawableRes
+import androidx.core.content.res.ResourcesCompat
 import de.c1710.filemojicompat_ui.helpers.EmojiPackList
 import de.c1710.filemojicompat_ui.interfaces.EmojiPackDownloadListener
 import de.c1710.filemojicompat_ui.pack_helpers.EmojiPackDownloader
@@ -25,7 +27,7 @@ import java.io.IOException
  * @param source The URL to download the TTF-file from.
  *               For files from googlesource.com, the downloaded file will be Base64-decoded.
  * @param description The (short) user-facing description that is visible in the normal emoji picker
- * @param icon An icon for the pack, e.g. an emoji from it or the logo
+ * @param iconRes An icon for the pack, e.g. an emoji from it or the logo
  * @param version The current version of the pack. It needs to be changed to a larger value, when the
  *                font should be updated. May be retrieved from the web, see [de.c1710.filemojicompat_ui.structures.VersionOnline.versionOnline]
  * @param website The URL of the website/repository for the emoji pack
@@ -40,7 +42,7 @@ class DownloadableEmojiPack @JvmOverloads constructor(
     name: String,
     internal val source: Uri,
     description: String,
-    private val icon: Drawable?,
+    @DrawableRes private val iconRes: Int?,
     version: VersionProvider?,
     website: Uri? = null,
     license: Uri? = null,
@@ -157,7 +159,7 @@ class DownloadableEmojiPack @JvmOverloads constructor(
         return (downloadedVersion ?: Version(IntArray(0))) >= (getVersion() ?: Version(IntArray(0)))
     }
 
-    override fun getIcon(context: Context): Drawable? = icon
+    override fun getIcon(context: Context): Drawable? = iconRes?.let { ResourcesCompat.getDrawable(context.resources, it, null) }
 
     override fun deleteImpl(context: Context, list: EmojiPackList): Int {
         super.deleteImpl(context, list)
